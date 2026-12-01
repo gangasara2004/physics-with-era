@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics with Era | 2029 A/L Physics – Eranda Aththanayake</title>
+<meta name="description" content="Eranda Aththanayake's 2029 A/L Physics class (new intake). Theory classes at Southern Galle and SEI Kandy, plus island-wide online. Register via WhatsApp 077-1987808.">
+<meta name="theme-color" content="#120e1a">
+<link rel="canonical" href="https://__DOMAIN__/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Physics with Era – 2029 A/L Physics New Intake">
+<meta property="og:description" content="ඉන්න හිතෙන Physics පන්තිය. Eranda Aththanayake · B.Sc Eng (Hons) Peradeniya. Galle · Kandy · Online.">
+<meta property="og:url" content="https://__DOMAIN__/">
+<meta property="og:image" content="https://__DOMAIN__/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Physics with Era","url":"https://__DOMAIN__/","telephone":"+94771987808","founder":{"@type":"Person","name":"Eranda Aththanayake","jobTitle":"A/L Physics Teacher","alumniOf":"University of Peradeniya"},"sameAs":["https://www.facebook.com/ErandaAththanayake.physics","https://www.youtube.com/channel/UCR7u4VupsIj4_gg1X1eD04g","https://www.tiktok.com/@eranda_aththanayake"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Noto+Sans+Sinhala:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident studio-grade site, short punchy lines, physics wordplay
+   IDEA: a particle lab at night: one glossy 3D atom floats over the page and reacts to the hand
+   PICTURE: a real-time Three.js atom (nucleus + orbiting electrons) filling the hero, plus 3D tilt cards
+   COLOUR and TYPE: ink-plum ground, coral charge, lilac field, warm paper white; Archivo 900 + Noto Sans Sinhala
+   LAYOUT: full-bleed bands, huge staggered headlines, numbered cards, mock UI panels, ticket dates, stories rail, form */
+:root{--bg:#120e1a;--bg2:rgba(26,20,36,.72);--card:#211a2d;--line:rgba(244,238,250,.1);--ink:#f6f1ea;--muted:#a99fb6;--soft:#d9d1e3;--co:#ff5a4e;--co2:#ff8a5c;--li:#b9a7ff;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.65 Archivo,'Noto Sans Sinhala',sans-serif;overflow-x:clip}
+.si{font-family:'Noto Sans Sinhala',Archivo,sans-serif}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,128px) 0}
+.k{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--li);margin-bottom:18px}
+.k::before{content:"";width:26px;height:2px;background:var(--co)}
+h2{font:900 clamp(34px,6.2vw,76px)/1.02 'Noto Sans Sinhala',Archivo,sans-serif;margin:0 0 14px;letter-spacing:-.5px;text-wrap:balance}
+h2 .ln{display:block}h2 .ln.in2{padding-left:clamp(20px,8vw,120px);color:var(--muted)}
+.lead{color:var(--muted);max-width:620px;margin:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;font:700 16px Archivo,'Noto Sans Sinhala',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--li);outline-offset:3px}
+.btn-co{background:var(--co);color:#1a0806}.btn-co:hover{background:var(--ink)}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn-line:hover{border-color:var(--ink)}
+.btn-wa{background:var(--wa);color:#05361a}
+.btn svg{width:20px;height:20px;flex:none}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section,.strip,.marquee,footer,.wrap>.stats{position:relative;z-index:1}
+.hero{z-index:1}
+.glow{animation:gl 7s ease-in-out infinite}
+@keyframes gl{50%{opacity:.6;transform:scale(1.08)}}
+/* loader */
+#ld{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 42%,#2c1c3d 0,var(--bg) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;transition:opacity .7s,transform .9s cubic-bezier(.7,0,.2,1)}
+#ld.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+#ld svg{width:min(92vw,640px);height:auto;overflow:visible}
+.ldf{font:900 clamp(22px,4vw,34px) Archivo;height:1.3em;overflow:hidden;text-align:center;color:var(--ink)}
+.ldf div{transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.ldf span{display:block;height:1.3em}
+.ldf em{font-style:normal;color:var(--co)}
+.ldp{display:flex;gap:6px;align-items:baseline;color:var(--muted);font-weight:700;font-size:14px}
+.ldp b{font:900 22px Archivo;color:var(--ink);min-width:3ch;text-align:right}
+.pend{transform-origin:110px 40px;animation:sw 1.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.spr{animation:bob 1.1s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(46px)}}
+.coil{transform-origin:530px 40px;animation:st 1.1s ease-in-out infinite alternate}
+@keyframes st{from{transform:scaleY(1)}to{transform:scaleY(1.55)}}
+.nuc{transform-origin:320px 170px;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+/* nav */
+.nav{position:fixed;top:12px;left:0;right:0;z-index:40;padding:0 max(3vw,12px);pointer-events:none}
+.nbar{pointer-events:auto;max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;padding:0 8px 0 10px;border-radius:999px;background:rgba(26,20,36,.45);border:1px solid rgba(244,238,250,.08);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);transition:background .3s,box-shadow .3s}
+.nav.solid .nbar{background:rgba(22,17,31,.82);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.2px;white-space:nowrap}
+.logo em{font-style:normal;color:var(--co)}
+.logo i{width:42px;height:42px;border-radius:50%;background:var(--co);color:#1a0806;display:grid;place-items:center;flex:none}
+.logo i svg{width:24px;height:24px}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.navr{display:flex;align-items:center;gap:8px}
+.nav .btn{min-height:46px;padding:8px 20px;font-size:14px}
+.mbtn{display:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.08);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.mbtn i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink)}
+.mbtn i+i{width:12px;margin-left:6px}
+@media (max-width:900px){.links{display:none}.mbtn{display:flex}}
+/* menu overlay */
+.menu{position:fixed;inset:0;z-index:60;background:var(--co);color:#1a0806;display:flex;flex-direction:column;justify-content:center;padding:max(5vw,18px);clip-path:circle(0 at calc(100% - 60px) 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.on{clip-path:circle(150% at calc(100% - 60px) 36px);visibility:visible}
+.menu a{display:block;font:900 clamp(38px,8vw,92px)/1.08 'Noto Sans Sinhala',Archivo;text-decoration:none;transition:transform .3s}
+.menu a:hover{transform:translateX(14px)}
+.menu a small{font:700 15px Archivo;vertical-align:top;margin-right:12px;opacity:.6}
+.menu .x{position:absolute;top:16px;right:max(5vw,18px);width:48px;height:48px;border-radius:50%;border:2px solid #1a0806;background:none;font-size:26px;cursor:pointer;color:#1a0806}
+.menu .mf{margin-top:28px;font-weight:700}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:110px 0 46px;background:radial-gradient(ellipse at 30% 38%,rgba(58,35,80,.85) 0,rgba(28,20,40,.5) 42%,transparent 72%)}
+.person{position:absolute;z-index:1;right:max(3vw,10px);bottom:0;height:min(90%,880px);aspect-ratio:794/1091;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%);pointer-events:none}
+.person img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.glow{position:absolute;z-index:0;right:6vw;top:16%;width:min(46vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,90,78,.35),rgba(185,167,255,.12) 45%,transparent 70%);filter:blur(10px)}
+.orbfb{position:absolute;right:8%;top:16%;width:min(46vw,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd2c2,var(--co) 35%,#5b1630 70%,transparent 72%);display:none}
+.hero .wrap{position:relative;z-index:3;width:100%;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;background:rgba(255,90,78,.14);border:1px solid rgba(255,90,78,.4);color:#ffb3a8}
+.pill.l{background:rgba(185,167,255,.1);border-color:rgba(185,167,255,.35);color:var(--li)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--co);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,90,78,0)}0%{box-shadow:0 0 0 0 rgba(255,90,78,.7)}}
+.h1{margin:0;font-weight:900;letter-spacing:-1px}
+.h1 span{display:block}
+.h1 .a{font:900 clamp(40px,7.4vw,104px)/1 'Noto Sans Sinhala',sans-serif}
+.h1 .p{font:900 clamp(84px,15vw,236px)/.82 Archivo;letter-spacing:-.04em;padding-left:clamp(0px,9vw,150px);background:linear-gradient(100deg,var(--ink) 0 40%,var(--co) 60%,var(--li));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1 .c{margin-top:.18em;font:900 clamp(40px,7.4vw,104px)/1.05 'Noto Sans Sinhala',sans-serif;color:var(--muted);padding-left:clamp(0px,18vw,260px)}
+.hbot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.who{font-weight:900;font-size:clamp(17px,2.2vw,22px)}
+.qual{color:var(--muted);font-size:14px}
+.motto-h{color:var(--li);font-weight:600;margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.scr{position:absolute;left:max(2vw,10px);top:42%;z-index:3;writing-mode:vertical-rl;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:12px}
+.scr i{width:2px;height:60px;background:linear-gradient(var(--co),transparent);animation:drop 1.8s infinite}
+@keyframes drop{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+/* strip, marquee */
+.strip{background:var(--co);color:#1a0806}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.strip .l{font-weight:800;font-size:17px}
+.cd{display:flex;gap:8px}
+.cd div{background:#1a0806;color:var(--ink);border-radius:14px;padding:6px 12px;text-align:center;min-width:66px}
+.cd b{display:block;font:900 26px/1.1 Archivo;color:#ffb3a8;font-variant-numeric:tabular-nums}
+.cd small{font-size:11px;font-weight:700;color:var(--muted)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0}
+.track{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite;font:900 clamp(26px,4vw,44px) Archivo;letter-spacing:-.5px;white-space:nowrap}
+.track span:nth-child(even){-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.track span::after{content:"⚛";-webkit-text-stroke:0;color:var(--co);margin-left:46px;font-size:.7em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* showcase mock panels */
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;transition:transform .2s ease-out;min-height:330px;display:flex;flex-direction:column}
+.mk h3{font:900 22px/1.25 'Noto Sans Sinhala',Archivo;margin:auto 0 4px}
+.mk p{margin:0;color:var(--muted);font-size:15px}
+.ui{background:#0e0a14;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 30px 50px rgba(0,0,0,.4)}
+.ui .r{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.ui .big{font:900 54px/1 Archivo;color:var(--ink)}
+.ui .big small{font-size:18px;color:var(--muted)}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--co),var(--li));width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+.q4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.q4 b{height:34px;border-radius:9px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:13px}
+.q4 b.ok{background:rgba(185,167,255,.25);color:var(--li)}.q4 b.no{background:rgba(255,90,78,.22);color:#ffb3a8}
+.pl{display:flex;gap:12px;align-items:center}
+.pl .pb{width:46px;height:46px;border-radius:50%;background:var(--co);display:grid;place-items:center;flex:none}
+.pl .pb::after{content:"";border-left:14px solid #1a0806;border-block:9px solid transparent;margin-left:4px}
+.wave{display:flex;align-items:center;gap:3px;height:40px;flex:1}
+.wave i{flex:1;border-radius:3px;background:var(--li);opacity:.6;animation:wv 1.2s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+/* classes */
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.tk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;overflow:hidden;transition:transform .2s ease-out}
+.tk .m{font-size:14px;font-weight:700;color:var(--li)}
+.tk .d{font:900 clamp(96px,11vw,140px)/.9 Archivo;letter-spacing:-.04em;color:var(--ink)}
+.tk .tm{font-weight:700;color:#ffb3a8;margin:10px 0 16px}
+.tk .pn{font:900 30px/1.2 'Noto Sans Sinhala',Archivo}
+.tk .tw{color:var(--muted);font-weight:600}
+.tk::after{content:"";position:absolute;left:-12px;right:-12px;top:62%;border-top:2px dashed var(--line)}
+.tk.on{background:linear-gradient(150deg,#3a2350,var(--card))}
+.tk.on .d{font-size:clamp(64px,7vw,92px);line-height:1.15;color:var(--li)}
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:44px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.f{background:var(--bg);padding:28px;transition:background .3s;position:relative}
+.f:hover{background:var(--card)}
+.f .n{font:900 15px Archivo;color:var(--co);margin-bottom:22px;display:flex;justify-content:space-between;align-items:center}
+.f .n svg{width:28px;height:28px;color:var(--li)}
+.f h3{font:800 19px/1.45 'Noto Sans Sinhala',Archivo;margin:0 0 8px}
+.f p{margin:0;color:var(--muted);font-size:15px}
+.eng{margin-top:28px;font:800 clamp(18px,2.6vw,24px)/1.5 'Noto Sans Sinhala',sans-serif;color:var(--li)}
+/* results */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0}
+.filters button{min-height:44px;padding:6px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px 'Noto Sans Sinhala',Archivo;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.rc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;overflow:hidden;transition:transform .2s ease-out;transform-style:preserve-3d}
+.rc.gold{background:linear-gradient(150deg,rgba(255,90,78,.35),var(--card) 70%);border-color:rgba(255,90,78,.5)}
+.rc .rk{display:block;font:900 64px/1 Archivo;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.rc .rk small{font-size:14px;color:var(--co);letter-spacing:0;margin-left:4px}
+.rc .nm,.rc .ds,.rc .ix{display:block;position:static}
+.rc .nm{font-weight:800;font-size:17px;line-height:1.35;margin:10px 0 2px}
+.rc .ds{font-size:13px;color:var(--muted)}
+.rc .ix{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.stats div{padding:34px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font:900 clamp(42px,6vw,76px)/1 Archivo;letter-spacing:-.04em}
+.stats b em{font-style:normal;color:var(--co)}
+.stats span{color:var(--muted);font-size:15px}
+/* stories */
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;margin-top:34px;scrollbar-width:thin}
+.st{flex:0 0 min(320px,80vw);scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.st:hover{transform:translateY(-6px);border-color:rgba(255,90,78,.45)}
+.sti{border:0;padding:0;background:none;cursor:zoom-in;display:block}
+.st img{width:100%;height:300px;object-fit:cover;object-position:top}
+.st .cap{padding:24px 22px 20px;display:flex;flex-direction:column;flex:1}
+.st .cap::before{content:"“";font:900 72px/.5 Archivo;color:var(--co);margin:14px 0 10px}
+.st .cap b{display:block;font:800 19px 'Noto Sans Sinhala',sans-serif}
+.st .cap small{color:var(--muted);font-size:13px}
+.ex{margin:14px 0 14px;color:var(--soft);font-size:15px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.more2{margin-top:auto;align-self:flex-start;border:0;background:none;color:var(--co);font:700 15px 'Noto Sans Sinhala',Archivo;cursor:pointer;padding:10px 0;min-height:44px}
+.sm{position:fixed;inset:0;z-index:65;background:rgba(10,7,14,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.sm.on{display:flex}
+.smb{position:relative;width:min(760px,100%);max-height:92svh;background:var(--card);border:1px solid var(--line);border-radius:28px;display:flex;overflow:hidden}
+.smp{border:0;padding:0;background:#0e0a14;cursor:zoom-in}
+.smp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.smt{padding:clamp(22px,4vw,40px);overflow-y:auto}
+.smt h3{font:900 clamp(26px,3.4vw,36px)/1.2 'Noto Sans Sinhala',Archivo;margin:0 0 4px}
+.smt small{color:var(--li);font-weight:600}
+.smt p{color:var(--soft);margin:16px 0 0;line-height:1.8}
+.smt p:first-child::before{content:"“";display:block;font:900 64px/0.6 Archivo;color:var(--co);margin:18px 0 6px}
+.smn{display:flex;gap:10px;margin-top:24px}
+.smn button{min-height:46px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px 'Noto Sans Sinhala',Archivo;cursor:pointer}
+.smn button:hover{background:var(--ink);color:var(--bg)}
+.smx{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:26px;cursor:pointer}
+.smt{flex:1}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.rnav{display:flex;gap:10px}
+.rnav button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.rnav button:hover{background:var(--ink);color:var(--bg)}
+/* big quote */
+.bq{text-align:center;font:900 clamp(32px,6vw,80px)/1.05 Archivo;letter-spacing:-1px;max-width:1100px;margin:0 auto;text-wrap:balance}
+.bq em{font-style:normal;color:var(--co)}
+.bq + p{text-align:center;color:var(--muted);margin-top:18px}
+/* teacher */
+.teach{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+.tph{position:relative;perspective:1000px}
+.tph .fr{border-radius:32px;overflow:hidden;transform:rotateY(-8deg) rotateX(3deg);transition:transform .6s;box-shadow:30px 40px 80px rgba(0,0,0,.45);border:1px solid var(--line)}
+.tph:hover .fr{transform:none}
+.tph .badge{position:absolute;right:-10px;bottom:28px;background:var(--co);color:#1a0806;border-radius:22px;padding:14px 18px;font-weight:800;line-height:1.2}
+.tph .badge b{display:block;font:900 40px Archivo}
+.bio{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:b}
+.bio li{position:relative;padding-left:46px;color:var(--soft)}
+.bio li::before{counter-increment:b;content:counter(b,decimal-leading-zero);position:absolute;left:0;top:2px;font:900 15px Archivo;color:var(--co)}
+.sig{font:900 clamp(30px,4vw,42px)/1.2 'Noto Sans Sinhala',sans-serif;margin-top:24px}
+.small{font-size:13px;color:var(--muted)}
+.q{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-style:italic;color:var(--soft)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:34px}
+.gal button{border:0;padding:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal button:hover img{transform:scale(1.06)}
+.gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
+/* letter */
+.letter{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(26px,5vw,56px)}
+.letter h2{font-size:clamp(30px,5vw,54px)}
+.letter .sub{font:800 21px/1.5 'Noto Sans Sinhala',sans-serif;color:var(--co);margin:0 0 20px}
+.letter p{margin:0 0 14px;color:var(--soft);text-indent:2em}
+.letter ul{margin:0 0 16px;padding-left:20px;font-weight:600}
+.letter li{margin-bottom:8px}
+.more{display:none}.letter.open .more{display:block}.letter.open .fade{display:none}
+.fade{height:80px;margin-top:-80px;position:relative;background:linear-gradient(transparent,var(--card))}
+.lsig{text-align:right;font:900 30px 'Noto Sans Sinhala',sans-serif;color:var(--co)}
+/* register */
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.cc{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;text-decoration:none;transition:border-color .2s}
+.cc:hover{border-color:var(--co)}
+.cc svg{width:30px;height:30px;flex:none}
+.cc small{display:block;color:var(--muted);font-size:13px}
+.cc b{font-size:20px;white-space:nowrap}
+form{background:var(--ink);color:#1a1124;border-radius:30px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+form h3{margin:0;font:900 28px 'Noto Sans Sinhala',Archivo;letter-spacing:-.5px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;min-height:52px;border:1.5px solid #d8cfdf;border-radius:14px;background:#fff;color:#1a1124}
+input:focus{border-color:var(--co);outline:none}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:600;font-size:14px;margin-bottom:6px}
+.opt{flex-direction:row;align-items:center;gap:12px;border:1.5px solid #d8cfdf;border-radius:14px;padding:10px 14px;min-height:52px;cursor:pointer;font-weight:500;background:#fff}
+.opt input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--co)}
+.opt:has(input:checked){border-color:var(--co);background:#fff1ee}
+.err{color:#c62828;font-size:14px;display:none}
+#waGo{display:none}
+.soc{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.soc a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--ink);transition:background .2s,color .2s}
+.soc a:hover{background:var(--co);color:#1a0806;border-color:var(--co)}
+.soc svg{width:22px;height:22px}
+footer{border-top:1px solid var(--line);padding:60px 0 36px;overflow:hidden}
+.fbig{font:900 clamp(30px,9.2vw,104px)/.85 Archivo;letter-spacing:-.05em;color:var(--card);-webkit-text-stroke:1px var(--line);white-space:nowrap}
+.frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;color:var(--muted);font-size:14px}
+.frow b{color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);color:#fff}
+.fab svg{width:30px;height:30px}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(10,7,14,.95);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:90vh;max-width:min(94vw,760px);border-radius:14px}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);font-size:26px;cursor:pointer}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (min-width:961px){
+ .person{right:auto;left:max(2vw,10px)}
+ .glow{right:auto;left:4vw}
+ .scr{left:auto;right:max(2vw,10px)}
+ .hero .wrap{padding-left:max(44vw,calc(min(90vh,880px)*.728 + 4vw));padding-right:max(4vw,18px);max-width:none}
+ .h1 .p{font-size:clamp(84px,10.5vw,190px);padding-left:clamp(0px,4vw,70px)}
+ .h1 .a,.h1 .c{font-size:clamp(38px,5vw,84px)}
+ .h1 .c{padding-left:clamp(0px,12vw,220px)}
+ .hbot{grid-template-columns:minmax(0,1fr)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .show,.tickets{perspective:1200px}.rgrid{perspective:1000px}
+ .mk,.tk,.rc{transform-style:preserve-3d}
+ .ui{transform:translateZ(40px)}.tk .d{transform:translateZ(30px)}.rc .rk{transform:translateZ(24px)}
+}
+@media (max-width:960px){
+ .tickets,.fgrid,.show{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .teach,.reg{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}
+ .scr{display:none}
+ .hbot{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:96px}
+ .person{right:50%;transform:translateX(50%);height:min(64svh,620px);bottom:auto;top:64px}
+ .glow{right:50%;transform:translateX(50%);top:90px;width:80vw}
+ .hero .wrap{padding-top:min(46svh,440px)}
+ .hbot{background:linear-gradient(transparent,var(--bg) 30%)}
+}
+@media (max-width:600px){
+ .tickets,.fgrid,.show{grid-template-columns:minmax(0,1fr)}
+ .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rc .rk{font-size:48px}
+ .cta .btn{flex:1 1 100%}
+ .nav{top:8px}
+ .nbar{height:56px;padding:0 6px 0 6px}
+ .logo{font-size:16px;gap:8px}.logo i{width:40px;height:40px}
+ .nav .btn-co{display:none}
+ .tph .badge{right:8px}
+ .band{padding:56px 0}
+ h2{font-size:clamp(32px,9.6vw,44px)}
+ h2 .ln.in2{padding-left:24px}
+ .hero{display:block;min-height:0;padding:72px 0 32px}
+ .glow{top:90px;width:96vw}
+ .person{position:relative;display:block;top:auto;right:auto;left:auto;transform:none;margin:0 auto;height:min(54svh,440px);width:auto}
+ .hero .wrap{padding-top:0;margin-top:-56px}
+ .top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,18px)) 16px;padding:0 max(5vw,18px)}
+ .top::-webkit-scrollbar{display:none}
+ .pill{flex:none;font-size:13px;padding:7px 13px}
+ .h1 .a{font-size:clamp(30px,9.5vw,40px)}
+ .h1 .p{font-size:clamp(60px,19.5vw,92px);padding-left:2vw;letter-spacing:-.05em}
+ .cd{gap:6px}.cd div{min-width:56px;padding:6px 8px}
+ .h1 .c{font-size:clamp(30px,9.5vw,40px);padding-left:30vw}
+ .hbot{margin-top:20px;padding-top:18px;background:none;gap:18px}
+ .who{font-size:19px}
+ .qual{font-size:13px}
+ .cta{gap:10px}
+ .strip .wrap{justify-content:center;text-align:center}
+ .strip .l{font-size:15px;width:100%}
+
+ .marquee{padding:16px 0}
+ .mk{min-height:0;gap:18px}
+ .mk h3{margin-top:4px}
+ .tk{padding:22px}
+ .tk .d{font-size:88px}
+ .f{padding:22px}
+ .f .n{margin-bottom:14px}
+ .rc{padding:16px 14px}
+ .rc .nm{font-size:15px}
+ .stats div{padding:24px 14px}
+ .stats b{font-size:44px}
+ .bq{font-size:clamp(30px,9vw,40px)}
+ .teach{gap:28px}
+ .tph .fr{transform:none}
+ .gal{grid-auto-rows:150px;gap:10px}
+ .letter{border-radius:24px}
+ .letter p{text-indent:0}
+ .cc{padding:14px 16px}.cc b{font-size:18px}
+ form{border-radius:24px}
+ footer{padding:44px 0 96px}
+ .frow{flex-direction:column;gap:8px}
+ .fab{width:54px;height:54px;right:14px;bottom:14px}
+ .scr{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="ld" role="status" aria-label="Loading">
+ <svg viewBox="0 0 640 340" aria-hidden="true"><defs>
+<radialGradient id="gc" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd2c2"/><stop offset=".5" stop-color="#ff5a4e"/><stop offset="1" stop-color="#7a1a22"/></radialGradient>
+<radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b9a7ff"/><stop offset="1" stop-color="#4a3a8a"/></radialGradient>
+<filter id="gw" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="wc"><rect id="wcr" x="140" y="270" width="0" height="80"/></clipPath></defs>
+<g><line x1="70" y1="40" x2="150" y2="40" stroke="#a99fb6" stroke-width="3" stroke-linecap="round"/><path d="M28 196 A160 160 0 0 0 192 196" fill="none" stroke="rgba(185,167,255,.3)" stroke-dasharray="3 6"/><g class="pend"><line x1="110" y1="40" x2="110" y2="200" stroke="#d9d1e3" stroke-width="2"/><circle cx="110" cy="212" r="16" fill="url(#gc)"/></g><text x="110" y="262" text-anchor="middle" fill="#a99fb6" font-size="14" font-weight="700" font-family="Archivo">T = 2π√(l/g)</text></g><g><line x1="490" y1="40" x2="570" y2="40" stroke="#a99fb6" stroke-width="3" stroke-linecap="round"/><path class="coil" d="M530 40 l14 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-28 6 l28 6 l-14 6" fill="none" stroke="#d9d1e3" stroke-width="2" stroke-linejoin="round"/><g class="spr"><rect x="510" y="112" width="40" height="34" rx="8" fill="url(#gl)"/><text x="530" y="134" text-anchor="middle" fill="#120e1a" font-size="13" font-weight="900" font-family="Archivo">m</text></g><text x="530" y="262" text-anchor="middle" fill="#a99fb6" font-size="14" font-weight="700" font-family="Archivo">F = −kx</text></g>
+<circle cx="320" cy="170" r="150" fill="none" stroke="rgba(246,241,234,.08)" stroke-width="3"/>
+<circle id="ring" cx="320" cy="170" r="150" fill="none" stroke="#ff5a4e" stroke-width="3" stroke-linecap="round" stroke-dasharray="942.5" stroke-dashoffset="942.5" transform="rotate(-90 320 170)"/>
+<g transform="rotate(0 320 170)"><ellipse cx="320" cy="170" rx="118" ry="40" fill="none" stroke="rgba(246,241,234,.55)" stroke-width="1.6"/><circle r="7" fill="#fff" filter="url(#gw)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M438 170 A118 40 0 1 1 202 170 A118 40 0 1 1 438 170"/></circle></g><g transform="rotate(60 320 170)"><ellipse cx="320" cy="170" rx="118" ry="40" fill="none" stroke="rgba(246,241,234,.55)" stroke-width="1.6"/><circle r="7" fill="#fff" filter="url(#gw)"><animateMotion dur="2.1s" repeatCount="indefinite" path="M438 170 A118 40 0 1 1 202 170 A118 40 0 1 1 438 170"/></circle></g><g transform="rotate(-60 320 170)"><ellipse cx="320" cy="170" rx="118" ry="40" fill="none" stroke="rgba(246,241,234,.55)" stroke-width="1.6"/><circle r="7" fill="#fff" filter="url(#gw)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M438 170 A118 40 0 1 1 202 170 A118 40 0 1 1 438 170"/></circle></g><g class="nuc"><circle cx="311" cy="163" r="13" fill="url(#gc)"/><circle cx="329" cy="164" r="13" fill="url(#gl)"/><circle cx="320" cy="178" r="13" fill="url(#gc)"/><circle cx="308" cy="177" r="13" fill="url(#gl)"/><circle cx="332" cy="178" r="13" fill="url(#gc)"/><circle cx="320" cy="156" r="13" fill="url(#gl)"/><circle cx="321" cy="170" r="13" fill="url(#gc)"/></g>
+<path d="M150 310 Q 171.25 286 192.5 310 Q 213.75 334 235.0 310 Q 256.25 286 277.5 310 Q 298.75 334 320.0 310 Q 341.25 286 362.5 310 Q 383.75 334 405.0 310 Q 426.25 286 447.5 310 Q 468.75 334 490.0 310" fill="none" stroke="rgba(185,167,255,.15)" stroke-width="2"/>
+<path clip-path="url(#wc)" d="M150 310 Q 171.25 286 192.5 310 Q 213.75 334 235.0 310 Q 256.25 286 277.5 310 Q 298.75 334 320.0 310 Q 341.25 286 362.5 310 Q 383.75 334 405.0 310 Q 426.25 286 447.5 310 Q 468.75 334 490.0 310" fill="none" stroke="#b9a7ff" stroke-width="3" stroke-linecap="round"/>
+</svg>
+ <div class="ldf" aria-hidden="true"><div id="ldfs"><span>F = <em>m</em>a</span><span>E = <em>m</em>c²</span><span>v = f<em>λ</em></span><span>V = I<em>R</em></span><span>p = <em>m</em>v</span><span>Physics with <em>Era</em></span></div></div>
+ <div class="ldp"><b id="ldn">0</b>% · 2029 A/L New Intake</div>
+</div>
+
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<header class="nav" id="nav">
+ <div class="nbar">
+  <a class="logo" href="#top"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2"/></svg></i><span>Physics with <em>Era</em></span></a>
+  <nav class="links si" aria-label="Sections"><a href="#classes">පන්ති</a><a href="#teacher">ගුරුවරයා</a><a href="#results">ප්‍රතිඵල</a><a href="#why">විශේෂාංග</a></nav>
+  <div class="navr">
+   <a class="btn btn-co si" href="#register">ලියාපදිංචි වන්න</a>
+   <button class="mbtn" id="mOpen" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Sections">
+ <button class="x" id="mClose" type="button" aria-label="Close menu">×</button>
+ <a href="#classes" class="si"><small>01</small>පන්ති</a>
+ <a href="#teacher" class="si"><small>02</small>ගුරුවරයා</a>
+ <a href="#results" class="si"><small>03</small>ප්‍රතිඵල</a>
+ <a href="#why" class="si"><small>04</small>විශේෂාංග</a>
+ <a href="#register" class="si"><small>05</small>ලියාපදිංචිය</a>
+ <div class="mf">WhatsApp 077-1987808 · physicswithera.lk</div>
+</nav>
+
+<section class="hero" id="top">
+ <div class="glow" aria-hidden="true"></div><div class="person" id="person"><img fetchpriority="high" src="img/eranda-hero.webp" alt="Eranda Aththanayake"></div>
+ 
+ <div class="scr" aria-hidden="true">Scroll to explore <i></i></div>
+ <div class="wrap">
+  <div class="top"><span class="pill"><span class="dot"></span>2029 New intake</span><span class="pill l si">වසර 15+ ගුරු අත්දැකීම්</span><span class="pill l">District 01 · 2025 A/L</span></div>
+  <h1 class="h1"><span class="a">ඉන්න හිතෙන</span><span class="p">Physics</span><span class="c">පන්තිය.</span></h1>
+  <div class="hbot">
+   <div>
+    <div class="who">Eranda Aththanayake</div>
+    <div class="qual">B.Sc Engineering (Hons) Electrical and Electronic Engineering · University of Peradeniya</div>
+    <div class="motto-h">Learn clearly, Practice smart, Succeed with confidence</div>
+   </div>
+   <div class="cta">
+    <a class="btn btn-co si" href="#register">2029 පන්තියට එක්වන්න</a>
+    <a class="btn btn-line si" href="#classes">පන්ති දින සහ ස්ථාන</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="strip" aria-live="polite">
+ <div class="wrap">
+  <div class="l si" id="cdL">පළමු පන්තිය – December 21 · සදර්න් ගාල්ල</div>
+  <div class="cd" id="cd"><div><b id="cdD">--</b><small>DAYS</small></div><div><b id="cdH">--</b><small>HOURS</small></div><div><b id="cdM">--</b><small>MINS</small></div><div><b id="cdS">--</b><small>SECS</small></div></div>
+ </div>
+</div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Memory Test</span><span>Merit Paper</span><span>Summary Note</span><span>Recordings</span><span>Study Pack</span><span>MCQ · Structured · Essay</span><span>Memory Test</span><span>Merit Paper</span><span>Summary Note</span><span>Recordings</span><span>Study Pack</span><span>MCQ · Structured · Essay</span></div></div>
+
+
+<section class="band" id="classes" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="rv"><div class="k">2029 A/L · New intake</div><h2 class="si"><span class="ln">පන්ති සඳහා</span><span class="ln in2">විමසීම්.</span></h2></div>
+  <div class="tickets">
+   <article class="tk tilt rv"><div class="m">December</div><div class="d">21</div><div class="tm si">සඳුදා සවස 1.30 - 4.30</div><div class="pn">සදර්න්</div><div class="tw si">ගාල්ල</div></article>
+   <article class="tk tilt rv"><div class="m">December</div><div class="d">22</div><div class="tm si">අඟ සවස 1.30 - 4.30</div><div class="pn" style="font-family:Archivo,sans-serif">SEI</div><div class="tw si">මහනුවර</div></article>
+   <article class="tk on tilt rv"><div class="m">Island-wide</div><div class="d">Online</div><div class="tm">&nbsp;</div><div class="pn">දිවයිනටම</div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="teacher">
+ <div class="wrap teach">
+  <div class="tph rv"><div class="fr"><img loading="lazy" decoding="async" src="img/eranda-teacher.webp" alt="Eranda Aththanayake"></div><div class="badge si"><b>15+</b>වසර ගුරු අත්දැකීම්</div></div>
+  <div class="rv">
+   <div class="k">Your teacher</div>
+   <h2 class="si" style="font-size:clamp(32px,4.6vw,58px)"><span class="ln">මේ ඔබගේ</span><span class="ln in2">භෞතික විද්‍යාව ගුරුවරයා.</span></h2>
+   <ul class="bio si">
+    <li>මහනුවර ශාන්ත අන්තෝනි විද්‍යාලයේ අධ්‍යාපනය හදාරා උසස් පෙළ ගණිත අංශයෙන් විෂයන් තුනටම ‘A’ සාමාර්ථ සහිතව දිස්ත්‍රික් ප්‍රථම ස්ථානය මෙන්ම SUPER MERIT සාමාර්ථයක් ද සහිතව දිවයිනේ ඉහළම කුසලතාවයක් පෙන්වා ඉංජිනේරු පීඨයට තේරී පත්වීම.</li>
+    <li>පේරාදෙණිය සරසවියේ ඉංජිනේරු පීඨයේ පළමු වසරේදී දැක්වූ විශේෂ දක්ෂතාවය හේතුවෙන්, ඉතා සුළු පිරිසකට පමණක් හිමිවන විද්‍යුත් හා ඉලෙක්ට්‍රොනික විද්‍යා (Electrical and Electronic) පාඨමාලාව හැදෑරීමට තේරී පත්වීම. ඉන්පසු වසර වල දැක්වූ දක්ෂතාවය හේතුවෙන් පන්ති සාමාර්ථයක්ද සහිතව ගෞරව උපාධියක් ලබමින් විශ්වවිද්‍යාල අධ්‍යාපනය අවසන් කිරීම.</li>
+    <li>දිවයිනේ ප්‍රමුඛ පෙළේ ප්‍රසිද්ධ ආයතනයක වෘත්තීය ඉංජිනේරුවරයෙකු ලෙස කටයුතු කිරීම.</li>
+    <li>වසර 15කට වැඩි කාලයක් පුරා අඛණ්ඩව අසමසම ගුරු අත්දැකීම් සම්භාරයක් සහිත, දහස් සංඛ්‍යාත සිසුන් පිරිසක් ඉංජිනේරු හා වෛද්‍ය පීඨ සිහිනය වෙත සාර්ථකව රැගෙන යාමට සහ දිස්ත්‍රික් ප්‍රථමයන් ඇතුළුව අති සාර්ථක ප්‍රතිඵල රාශියකට මාර්ගෝපදේශකත්වය ලබා දීම.</li>
+   </ul>
+   <div class="sig">එරන්ද අත්තනායක</div>
+   <div class="small">B.Sc Engineering (Hons) · Electrical and Electronic Engineering · University of Peradeniya</div>
+   <p class="q">“A great teacher gives you the courage to raise your hand today and the confidence to find your own answers tomorrow.”</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap rv">
+  <p class="bq">Study today until you can <em>teach it</em> tomorrow.</p>
+  <p>Eranda Aththanayake</p>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="rhead rv"><div><div class="k">Student stories</div><h2 class="si"><span class="ln">සරසවි සිහිනය ජයගත්</span><span class="ln in2">“අපේ” දරුවන්ගේ හඬ.</span></h2><p class="lead si">කියවීමට කාඩ්පතක් ඔබන්න · Tap to read more</p></div>
+  <div class="rnav"><button type="button" id="prev" aria-label="Previous story">←</button><button type="button" id="next" aria-label="Next story">→</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Student stories">
+   <article class="st" data-i="0"><div class="cap"><b>පමුදු ලෝචන</b><small>Richmond College · 2025 A/L · ගාල්ල District 02nd · Island 12th</small><p class="ex si">මම Join වුණේ 2025 Sir ගෙ Online Theory class එකට. අහම්බෙන් හම්බුනු video එකකින් තමයි මුලින්ම සර් ගැන දැනගත්තේ.</p><button class="more2 si" type="button">සම්පූර්ණ කතාව කියවන්න →</button></div><template><p>මම Join වුණේ 2025 Sir ගෙ Online Theory class එකට. අහම්බෙන් හම්බුනු video එකකින් තමයි මුලින්ම සර් ගැන දැනගත්තේ.</p><p>මම Sir උගන්නන විදිහට මුල ඉඳන්ම ගොඩක් කැමති වුණා. Class එකේ ඉන්නකොට Sir උගන්නන විදිහත් එතන තිබුනු environment එකත් වැඩ ටික කරන් යන්න සෑහෙන උදව් වුනා. ගොඩාක් ප්‍රසිද්ධ ගුරුවරුන්ට වඩා සෑහෙන්න හොදට සර් ඇත්තටම උගන්නනවා.</p><p>මුල ඉඳන්ම මම clz එකේ කරන වැඩ ටික, එදාම හවස හොඳට Revise කරලා Tute එකේ ගනන් ටිකත් එදාම හැදුවා. ඒවගේම Sir ගෙ note එකත් ගොඩක් පිළිවෙළට මුල ඉඳන් අගට complete තියෙන නිසා ඒකෙන් Theory part එකත් ගොඩක් Revise කරන්න පුළුවන්.</p><p>මුල ඉඳන් වැඩ ටික ගොඩගහගන්නේ නැතුව පිළිවෙළට කරගෙන ගියොත් physics වලට බය වෙන්න දෙයක් නෑ කියලා මට හිතුණා. ඇත්තටම අහම්බෙන් හරි සර්ගේ class එක suggest වුනු එක ගැන මට අදටත් ගොඩක් සතුටුයි. ඒක නිසා මුල ඉදලම මන් physics වලට ඉස්දරහින්ම හිටියා.</p></template></article>
+   <article class="st" data-i="1"><div class="cap"><b>නර්මදා වත්තේගෙදර</b><small>St. Joseph&#x27;s Balika Vidyalaya · 2025 A/L · කෑගල්ල District 01st · Bio</small><p class="ex si">මම එරන්ද සර්ගේ class එකට පලවෙනි දවසේ ඉදන් අන්තිම දවස වෙනකන්ම සහභාගි වුනා. sir සරල තැනින් පටන් ගෙන සංකීර්ණම තැන වෙනකන් theory ටික කියලා දෙන නිසා පාඩම තේරුම් ගන්න හරිම පහසුයි. සර්ගේ note එක හරිම පිලිවෙලයි.</p><button class="more2 si" type="button">සම්පූර්ණ කතාව කියවන්න →</button></div><template><p>මම එරන්ද සර්ගේ class එකට පලවෙනි දවසේ ඉදන් අන්තිම දවස වෙනකන්ම සහභාගි වුනා. sir සරල තැනින් පටන් ගෙන සංකීර්ණම තැන වෙනකන් theory ටික කියලා දෙන නිසා පාඩම තේරුම් ගන්න හරිම පහසුයි. සර්ගේ note එක හරිම පිලිවෙලයි.</p><p>ඒ වගේම පාඩම අතරතුර සර් ගොඩක් කෙටික්‍රම කියලා දුන්නා. ඒ නිසා AL MCQ paper එක අඩුකාලෙකින් මට කරගන්න පුලුවන් උනා.</p><p>සර් හැම අනු කොටසක්ම cover වෙන විදිහට පන්තියේදීම ගණන් හදවනවා. Past papers වල ගණන් හදන්න sirගේ methods ලොකු උදව්වක් උනා.</p><p>මීට අමතරව sirගෙ අත්දැකීම් වලින්, අපි අතින් වෙන වැරදි හදාගන්න විදිහ අපිට කියලා දුන්නා. ඒවා physics වගට වගේම අනිත් විශයන් දෙකේ වැඩ කරන්නත් ලොකු උදව්වක් උනා.</p><p>ඒ නිසා මට මේ වගේ result එකක් ගන්න මගපෙන්නපු එරන්ද සර්ට ගොඩාක් ස්තූතිවන්ත වෙනවා.</p></template></article>
+   <article class="st" data-i="2"><div class="cap"><b>අමන්දාලෝක වර්ධනකුඹුර</b><small>Kingswood College Kandy · 2025 A/L · District 04th · Bio</small><p class="ex si">ඇත්තටම මම A/Level පටන්ගත්ත මුල් දවස් වල physics ගැන ලොකු බයක් සහ කලකිරීමක් තිබුනේ. හොදයි කියලා කියපු ගොඩක් ගුරුවරුන්ගේ කටපාඩම් style එකක් තිබ්බේ.</p><button class="more2 si" type="button">සම්පූර්ණ කතාව කියවන්න →</button></div><template><p>ඇත්තටම මම A/Level පටන්ගත්ත මුල් දවස් වල physics ගැන ලොකු බයක් සහ කලකිරීමක් තිබුනේ. හොදයි කියලා කියපු ගොඩක් ගුරුවරුන්ගේ කටපාඩම් style එකක් තිබ්බේ.</p><p>ඔය අස්සේ තමයි මට අහම්බෙන් වගේ එරන්ද සර්ගේ paper discussion එකක් හම්බුනේ. බොරුවට ප්‍රශ්න ගොඩක් සංකීර්ණ කරගන්නේ නැතුව සමානුපාතික ක්‍රම වලින් උත්තර ගන්න විදිහත්, scientifically guess කරන විදි එහෙම දැක්කම තමයි මට සර්ව හොදටම හිතට වැදුනේ.</p><p>ඊට පස්සේ තමයි මන් සර්ගේ theory කොටස් හොය හොය බැලුවා. එතකොට තමයි තේරුනේ ගනන් විතරක් නෙමෙයි සර්ගේ Theoryත් මරු. හෙනම logical, 100% accurate. බොරුවට පොත් පුරවන් නෑ. Short and sweet.</p><p>හොදටම මට ඒක meter උනේ විද්‍යුත් ක්ෂේත්‍ර, ධාරා විද්‍යුතය, ඉලෙක්ට්‍රොනික්ස් වගේ පාඩම් වලදී. මම හිතන් නෑ ඕම් ආවත් සර්ට වඩා හොදට ධාරා විද්‍යුතය උගන්නයි කියලා.</p><p>සර් ගේ study tips ත් සෑහෙන වටිනවා. ගොඩක් marketing වලින් ඉස්සිලා තියන class අස්සේ පුලුවන් නම් හරිම class ටික තෝරගන්න කියලා නංගිලා මල්ලිලාට කියනවා. මහන්සිවෙලා වැඩ කරන්න. හැමෝටම ජය!</p></template></article>
+   <article class="st" data-i="3"><div class="cap"><b>එමල් දීමන්ත</b><small>Dharmaraja College Kandy · 2023 A/L · District 04th · Maths</small><p class="ex si">මම මුලින්ම සර් ගේ class ආවේ අම්මගේ කීමට. අම්මගේ කීමට හරි වාසනාවට මුල ඉදන්ම සර්ගේ class ආවා. සර් හැම පාඩමක්ම මාර ලස්සනට ගොඩදාලා දුන්නා. ඒ ඒ කාලෙදිම past papers කොටසුත් කරගෙන ගියපු නිසා physics විශය අනිත් විශයන් දෙකටම වඩා පහසු උනා.</p><button class="more2 si" type="button">සම්පූර්ණ කතාව කියවන්න →</button></div><template><p>මම මුලින්ම සර් ගේ class ආවේ අම්මගේ කීමට. අම්මගේ කීමට හරි වාසනාවට මුල ඉදන්ම සර්ගේ class ආවා. සර් හැම පාඩමක්ම මාර ලස්සනට ගොඩදාලා දුන්නා. ඒ ඒ කාලෙදිම past papers කොටසුත් කරගෙන ගියපු නිසා physics විශය අනිත් විශයන් දෙකටම වඩා පහසු උනා.</p><p>සර් Theory points පැහැදිලි කරන්න ගත්ත ලස්සන උදාහරන සමහර ඒවා අදටත් මතකයි. සර් තමයි ප්‍රශ්ණ විවරණය කරන එකේ වැදගත්කම කියලා දුන්නේ.</p><p>සර් ගොඩක් friendly නිසා personal ප්‍රශ්ණත් මන් සර් එක්ක කතා කරලා තියෙනවා. සර් එහෙම ප්‍රශ්ණ තියෙන ලමයි කීපදෙනෙක් ගැනම personally හොයලා බැලුවා මතකයි.</p><p>ගුරුවරයෙක් විදිහට එරන්ද සර්ගෙන් ලැබුනු support එක මෙතෙකයි කියලා නිම කරන්න බැහැ.</p></template></article>
+   <article class="st" data-i="4"><div class="cap"><b>ජිනාරා පසංගි</b><small>Delta Gamunupura Vidyalaya · 2023 A/L · නුවරඑළිය District 02nd</small><p class="ex si">මම මුල ඉඳන්ම සර්ගේ online live class එකට සම්බන්ධ වුණා. මුල ඉඳන්ම මම හරි ආසාවෙන් sirගේ class එකට සහභාගී වුණේ. සර් මුල ඉඳන් පිළිවෙලකට පාඩම් ඉගැන්නුවා.</p><button class="more2 si" type="button">සම්පූර්ණ කතාව කියවන්න →</button></div><template><p>මම මුල ඉඳන්ම සර්ගේ online live class එකට සම්බන්ධ වුණා. මුල ඉඳන්ම මම හරි ආසාවෙන් sirගේ class එකට සහභාගී වුණේ. සර් මුල ඉඳන් පිළිවෙලකට පාඩම් ඉගැන්නුවා.</p><p>ගැඹුරු සිද්ධාන්ත කරුණු පවා ඉතා හොදින් සරලව තර්කානුකූලව පැහැදිලිකරලා දුන්නා.</p><p>මුල ඉදලම A/L වලදි වැඩකරන්න ඕනි විදිහ ගැන සර් නිතරම කිව්වා. හැම පාඩමකම unit test තිබ්බා. සර්ගෙන් මොන ප්‍රශ්නේ ඇහුවත් සර් හොදින් ඒ දේවල් කියලා දුන්නා.</p><p>අලුතෙන් A/L වලට එන නංගිලා මල්ලිලාටත් මුල ඉදලා පිලිවෙලට වැඩ කරගෙන යන්න පුලුවන් වෙන්න කියලා සුබ පතනවා.</p></template></article>
+   <article class="st" data-i="5"><div class="cap"><b>සයුරංගි ප්‍රේමසිරි</b><small>Mahamaya Girls College Kandy · 2023 A/L · District 03rd</small><p class="ex si">මම A/L කළේ 2023 වර්ෂයේ. මම එරන්ද සර්ගේ සිද්ධාන්ත පන්තියට පලවෙනි දවසේ ඉදන් අවසන් දවස වෙනකන්ම සම්බන්ධ වුණා. සර් ගොඩක් හොඳින්, හරිම පැහැදිලිව හැම පාඩමක්ම විෂය කරුණු කියලා දුන්නා. පන්තිය කරන වෙලාව අතරතුරේ ගනන් ගොඩක් හදලා සාකච්ඡා කරපු නිසා හැම සංකීර්ණ කරුණක්ම අපිට ගොඩක් හොඳට තේරුම්ගන්න සහ ගනන් වලට යොදාගන්නේ කොහොමද කියන එක තේරුණා.</p><button class="more2 si" type="button">සම්පූර්ණ කතාව කියවන්න →</button></div><template><p>මම A/L කළේ 2023 වර්ෂයේ. මම එරන්ද සර්ගේ සිද්ධාන්ත පන්තියට පලවෙනි දවසේ ඉදන් අවසන් දවස වෙනකන්ම සම්බන්ධ වුණා. සර් ගොඩක් හොඳින්, හරිම පැහැදිලිව හැම පාඩමක්ම විෂය කරුණු කියලා දුන්නා. පන්තිය කරන වෙලාව අතරතුරේ ගනන් ගොඩක් හදලා සාකච්ඡා කරපු නිසා හැම සංකීර්ණ කරුණක්ම අපිට ගොඩක් හොඳට තේරුම්ගන්න සහ ගනන් වලට යොදාගන්නේ කොහොමද කියන එක තේරුණා.</p><p>ඒවගේම සර්ත් ගොඩක් හොඳ කෙනෙක්. අපිට අමාරු ගාණක් හරි, එහෙමත් නැත්නම් නොතේරුනු කොටසක් හරි තිබිලා අපි පන්තිය ඉවර වෙලා ඇහුවම සර් හරිම ඉවසීමෙන්, හොඳින් කියලා දුන්නා. සර්ගේ පන්තියේ දී syllabus එක A/L විභාගයට මාස 3කට කලින් කරලා අවසන් කරපු එක අපිට විභාගයට ලොකු උදව්වක් වුණා.</p><p>සාමාන්‍ය පෙළ අවසන් කරලා උසස් පෙළ මුහුණදීම සඳහා ආරම්භ කරපු දවසේ ඉඳලා උසස් පෙළ විභාගය දක්වාම මට හිටපු උනන්දුවෙන් සහ කැපවීමෙන් වැඩ කරපු නිසා හොද ප්‍රතිපලයක් ලබාගන්න හැකි උනා. ඉදිරියේ දී උසස් පෙළ විභාගයට මුහුණ දීමට ඉන්න නංගිලා මල්ලිලා සියලුම දෙනාට සුබ පතනවා.</p></template></article>
+  </div>
+ </div>
+</section>
+
+<div class="wrap"><div class="stats rv">
+ <div><b>15<em>+</em></b><span class="si">වසර ගුරු අත්දැකීම්</span></div>
+ <div><b>01</b><span>District rank · 2025 A/L</span></div>
+ <div><b>22</b><span class="si">දිස්ත්‍රික් ස්ථාන · පසුගිය වසරේ</span></div>
+ <div><b>1986</b><span class="si">සිට විභාග ප්‍රශ්න සාකච්ඡාව</span></div>
+</div></div>
+
+<section class="band" id="results">
+ <div class="wrap">
+  <div class="rv"><div class="k si">පසුගිය වසරේ අපේ දූ දරුවන් ලැබූ</div><h2 class="si"><span class="ln">විශිෂ්ට</span><span class="ln in2">ජයග්‍රහණ.</span></h2></div>
+  <div class="filters" id="filters" role="group" aria-label="District filter"></div>
+  <div class="rgrid si" id="rgrid"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="rv"><div class="k">The first law</div><h2 class="si"><span class="ln">සෑම සතියකම,</span><span class="ln in2">එකම චලිතය.</span></h2><p class="lead si">මතකය, පුහුණුව, නැවත ආවර්ජනය. පන්තියේ ක්‍රමවේදය එක බැල්මකින්.</p></div>
+  <div class="show">
+   <div class="mk tilt rv">
+    <div class="ui"><div class="r"><span>MEMORY TEST</span><span>Week 06</span></div><div class="q4"><b class="ok">1</b><b class="ok">2</b><b class="no">3</b><b class="ok">4</b><b class="ok">5</b><b class="ok">6</b><b class="ok">7</b><b>8</b></div></div>
+    <h3 class="si">පන්තිය ආරම්භයේදීම Memory Test</h3><p class="si">පෙර සතියේ පාඩම නැවත ආවර්ජනය.</p>
+   </div>
+   <div class="mk tilt rv">
+    <div class="ui"><div class="r"><span>MERIT PAPER</span><span>සති 2කට වරක්</span></div><div class="big">87<small>/100</small></div><div class="bar"><i style="--w:87%"></i></div><div class="r" style="margin:0"><span>Class average</span><span>64</span></div></div>
+    <h3 class="si">සති දෙකකට වරක් Merit Paper</h3><p class="si">ප්‍රශ්න පත්‍ර ලිවීමේ නිවැරදි ක්‍රමය පුරුදු කිරීම.</p>
+   </div>
+   <div class="mk tilt rv">
+    <div class="ui"><div class="r"><span>RECORDING</span><span>physicswithera.lk</span></div><div class="pl"><div class="pb"></div><div class="wave" id="wave"></div></div></div>
+    <h3 class="si">Recording සහ Study Pack</h3><p class="si">පන්තිය මඟහැරුණත් පාඩම මඟ නොහැරේ.</p>
+   </div>
+  </div>
+  <p class="small" style="margin-top:14px">Scores shown on the panels are illustrative.</p>
+ </div>
+</section>
+
+<section class="band" id="why">
+ <div class="wrap">
+  <div class="rv"><div class="k">Why this class</div><h2 class="si"><span class="ln">පන්තියේ</span><span class="ln in2">විශේෂාංග.</span></h2></div>
+  <div class="fgrid si" id="fgrid"></div>
+  <div class="eng rv">විශේෂයෙන්ම සියලු නිබන්ධන ඉංග්‍රීසි මාධ්‍ය තුළින්ද ලබා දීම සිදු කිරීම.</div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+ <div class="wrap">
+  <article class="letter si rv" id="letter">
+   <h2>ආදරණීය දෙමාපියනි,</h2>
+   <p class="sub" style="text-indent:0">අතරමං කරනවාද? අත්වැලක් වෙනවාද? තීරණය ඔබේ අතේ...</p>
+   <p>සාමාන්‍ය පෙළ විභාගය වෙන තෙක් අතින් අල්ලාගෙන, පන්තිවලට ගෙනගොස්, උගන්වා අත නොහැර රැකබලාගත් ඔබේ දරුවා, අද උසස් පෙළ අංශයට පා තබද්දී ඔබ හිතන්නේ ඔබේ වගකීම අවසන් කියලද? නැහැ දෙමාපියනි, සැබැවටම ඔබේ දරුවාගේ අනාගතය තීරණය වන අතිශය තීරණාත්මක අඩිතාලම වැටෙන්නේ දැනුයි. සාමාන්‍ය පෙළින් පසු ඔබේ දරුවාව අතහැර දැමීමක් සිදු කරනවාද, නැතහොත් ජීවිතයේ සැබෑ අභියෝග ජයගන්නට තවත් ශක්තියක් දී ඔබේ දරුවාට ඉදිරියට අතදීමක් කරනවාද?</p>
+   <div class="fade"></div>
+   <div class="more">
+    <p>භෞතික විද්‍යා ගුරුවරයෙක් විදිහට දිනපතාම මේ දරුවන් දහස් ගණනක් සමඟ ගැටෙන මට පැහැදිලිවම පෙනෙන දෙයක් තියෙනවා. අද ඇතැම් ප්‍රසිද්ධ පන්තිවලින් දිස්ත්‍රික්කයේ ප්‍රථමයන් බිහිවෙනවා සේම, ඒ පන්තිවලින්ම අසමත් වන දරුවන්ගේ ප්‍රතිශතයන් ගැනත් ඔබ කෙදිනක හෝ සිතා තියෙනවා ද?</p>
+    <p>ඔබේ දරුවාව පන්තියකට ඇරලවා, මාසික පන්ති ගාස්තු ගෙවූ පමණින් දෙමාපියන් වන ඔබේ වගකීම අවසන් වෙන්නේ නැහැ. මේ දුෂ්කර ගමනේදී විෂයය සඳහා දරුවාව මහන්සි කරවීම සහ මෙහෙයවීම ගුරුවරයා වන මම සම්පූර්ණයෙන්ම බාරගන්නා අතර, ඊට අමතරව දෙමාපියන් වන ඔබට ඔබේ දරුවාට ලබා දිය යුතු සැබෑම සවිය ලෙස මා හිතන්නේ</p>
+    <ul>
+     <li>විභාග පීඩනයත් සමඟ දරුවන් මානසිකව වැටෙන අවස්ථා ඇත. එවැනි විටදී දරුවාට දොස් පවරනවා වෙනුවට, ඔවුන්ගේ උත්සාහය අගයමින් ධෛර්යය දෙන්න.</li>
+     <li>පාසල් කාලය, ටියුෂන් පන්ති සහ නිවෙසේදී අධ්‍යයන කටයුතු කරන වේලාවන් නිසි ලෙස සමබර කර ගැනීමට දරුවාට මඟපෙන්වන්න.</li>
+     <li>විභාග හෝ වාර පරීක්ෂණවලදී ලැබෙන ලකුණු අඩු වැඩි වීම් හමුවේ දරුවා අධෛර්යයට පත් නොකරන්න.</li>
+    </ul>
+    <p>ආදරණීය දෙමාපියනි, ඔබ මේවා සිදු කරන කරන අතරම ඔබේ දරුවාට ඉගැන්වීම සිදු කිරීමට සියලු පැතිකඩ ගැන සොයා බලන ගුරුවරයෙකු තෝරා ගැනීම නිවැරදිවම සිදු කළ යුතුය.</p>
+    <p>ගුරුවරයා සතුව විෂය නිර්දේශය පිළිබඳ පූර්ණ අවබෝධයක් තිබීම මෙන්ම, සංකීර්ණ සිද්ධාන්ත සරලව දරුවාගේ ඔළුවට ඇතුළු කළ හැකි සුවිශේෂී ඉගැන්වීම් ක්‍රමවේදයක් තිබේදැයි සොයා බලන්න. මතුපිටින් කරුණු කියාදෙනවාට වඩා ගැඹුරින් සිතීමට දරුවා පුහුණු කරන ගුරුවරයෙක් තෝරා ගැනීම අත්‍යවශ්‍ය වේ.</p>
+    <p>රැල්ලට හසු නොවී බුද්ධිමත්ව සිතන්න අන් අය යන පාරේම යමින්, විශාල පන්තිවල රැල්ලට පමණක් හසු වී දරුවාගේ කාලය සහ අනාගතය අවදානමට ලක් නොකරන්න. බුද්ධිමත් දෙමාපියන් ලෙස ඔබ කළ යුත්තේ සමාජයේ කතාබහට ලක් වන වගෙම, දරුවාට විෂයය ගැඹුරින් සහ සරලව තේරුම් කර දීමට හැකියාව ඇති සැබෑ දක්ෂ ගුරුවරයෙක් හඳුනා ගැනීමයි.</p>
+    <p>මම හොඳම යැයි පවසන්නේ නැත එහෙත් ඔබේ දරුවාට වඩාත්ම සුදුසුම තේරීම මා විය හැකිය</p>
+    <div class="lsig">එරන්ද අත්තනායක</div>
+   </div>
+   <div style="text-align:center;margin-top:14px"><button class="btn btn-co si" id="rm" type="button" aria-expanded="false">සම්පූර්ණයෙන් කියවන්න</button></div>
+  </article>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="rv"><div class="k">Gallery</div><h2 class="si"><span class="ln">පන්තියෙන්</span><span class="ln in2">දසුන්.</span></h2></div>
+  <div class="gal rv">
+   <button class="w t" data-img="img/class-in-session.webp" aria-label="Open photo"><img loading="lazy" decoding="async" src="img/class-in-session.webp" alt="Physics class in session"></button>
+   <button class="w" data-img="img/notes-and-study-packs.webp" aria-label="Open photo"><img loading="lazy" decoding="async" src="img/notes-and-study-packs.webp" alt="Summary notes and study packs"></button>
+   <button data-img="img/eranda-teaching.webp" aria-label="Open photo"><img loading="lazy" decoding="async" src="img/eranda-teaching.webp" alt="Eranda Aththanayake teaching"></button>
+   <button data-img="img/eranda-portrait.webp" aria-label="Open photo"><img loading="lazy" decoding="async" src="img/eranda-portrait.webp" alt="Eranda Aththanayake"></button>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--bg2)" id="register">
+ <div class="wrap reg">
+  <div class="rv">
+   <div class="k">Register · 2029 A/L</div>
+   <h2 class="si"><span class="ln">ඔබේ පළමු</span><span class="ln in2">චලිතය.</span></h2>
+   <p class="lead si">විස්තර පුරවා Send ඔබන්න. ඔබගේ විස්තර WhatsApp හරහා කෙලින්ම යොමු වේ.</p>
+   <div class="cards">
+    <a class="cc" href="https://wa.me/94771987808" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><div><small class="si">පන්ති සඳහා විමසීම් · WhatsApp</small><b>077-1987808</b></div></a>
+    <a class="cc" href="tel:+94771987808"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a4e" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Call</small><b>077-1987808</b></div></a>
+    <a class="cc" href="https://physicswithera.lk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#b9a7ff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><div><small class="si">Recordings සහ Study Pack</small><b>physicswithera.lk</b></div></a>
+    <div class="soc" id="soc1"></div>
+   </div>
+  </div>
+  <form id="fm" class="rv" novalidate>
+   <h3>2029 A/L Physics</h3>
+   <label class="si">සිසුවාගේ නම / Student's name<input name="name" autocomplete="name"></label>
+   <label class="si">පාසල / School<input name="school"></label>
+   <label class="si">දුරකථන අංකය / Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+   <fieldset class="si">
+    <legend>පන්තිය / Class</legend>
+    <label class="opt"><input type="radio" name="cls" value="සදර්න් – ගාල්ල (Dec 21, සඳුදා 1.30-4.30)">සදර්න් – ගාල්ල · Dec 21</label>
+    <label class="opt"><input type="radio" name="cls" value="SEI – මහනුවර (Dec 22, අඟ 1.30-4.30)">SEI – මහනුවර · Dec 22</label>
+    <label class="opt"><input type="radio" name="cls" value="Online">Online – දිවයිනටම</label>
+   </fieldset>
+   <div class="err si" id="err">කරුණාකර සියලු විස්තර පුරවා පන්තියක් තෝරන්න.</div>
+   <button class="btn btn-wa" type="submit">Send via WhatsApp</button>
+   <a id="waGo" class="btn btn-co si" target="_blank" rel="noopener">WhatsApp විවෘත නොවුණේ නම් මෙතන ඔබන්න</a>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fbig" aria-hidden="true">PHYSICS WITH ERA</div>
+  <div class="soc" id="soc2"></div>
+  <div class="frow"><div><b>Eranda Aththanayake</b> · Physics · 2029 A/L New Intake</div><div>Learn clearly, Practice smart, Succeed with confidence</div><div>WhatsApp <b>077-1987808</b></div></div>
+ </div>
+</footer>
+
+<a class="fab" href="https://wa.me/94771987808" target="_blank" rel="noopener" aria-label="WhatsApp 077-1987808"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="sm" id="sm" role="dialog" aria-modal="true" aria-labelledby="smN"><div class="smb"><button class="smx" id="smX" type="button" aria-label="Close">×</button><div class="smt si"><div class="k">Student story</div><h3 id="smN"></h3><small id="smM"></small><div id="smT"></div><div class="smn"><button type="button" id="smPrev">← පෙර</button><button type="button" id="smNext">ඊළඟ →</button></div></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button id="lbX" aria-label="Close">×</button><img id="lbI" alt=""></div>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=[
+["සරල සංකල්පයේ සිට ගැඹුරු සිද්ධාන්ත දක්වා","සියලුම විෂය කරුණු සරලම සංකල්පවලින් ආරම්භ කර, ක්‍රමානුකූලව සිද්ධාන්ත ගොඩනඟමින් ගැඹුරුම මට්ටම දක්වා සිසුන්ට මනා අවබෝධයක් ලබාදීම.","M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"],
+["විභාගයට මාස 03කට පෙර විෂය නිර්දේශය අවසන් කිරීම","අ.පො.ස. උසස් පෙළ විභාගයට මාස 03කට පෙර සම්පූර්ණ විෂය නිර්දේශයම ආවරණය කර අවසන් කිරීම.","M8 2v4M16 2v4M3 9h18M5 5h14v16H5zM9 15l2 2 4-4"],
+["1986 සිට මේ දක්වා විභාග ප්‍රශ්න සාකච්ඡා කිරීම","1986 වසරේ සිට මේ දක්වා පැවති සියලුම උසස් පෙළ විභාග ප්‍රශ්න පත්‍රවල වැදගත් ප්‍රශ්න තෝරාගෙන, ඒවා විසඳන නිවැරදි ක්‍රමවේදයන් සමඟ සවිස්තරාත්මකව සාකච්ඡා කිරීම.","M4 4h12l4 4v12H4zM8 12h8M8 16h5"],
+["සෑම පන්තියක් ආරම්භයේදීම MEMORY TEST","සෑම පන්ති දිනයකම ආරම්භයේදී පවත්වන MEMORY TEST හරහා පෙර සතියේ ඉගෙනගත් විෂය කරුණු නැවත ආවර්ජනය කරමින් සිසුන්ගේ මතකය තහවුරු කිරීම.","M9 4a4 4 0 0 0-4 4c-2 1-2 5 0 6a4 4 0 0 0 4 6h1V4zM15 4a4 4 0 0 1 4 4c2 1 2 5 0 6a4 4 0 0 1-4 6h-1V4z"],
+["සති දෙකකට වරක් MERIT PAPER","සති දෙකකට වරක් පවත්වන MERIT PAPER හරහා සිසුන්ට ප්‍රශ්න පත්‍ර ලිවීමේ නිවැරදි ක්‍රමවේදය පුරුදු කරවමින්, ඔවුන්ගේ විභාග සූදානම ක්‍රමානුකූලව වර්ධනය කිරීම.","M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.5L7 22l5-3 5 3-1.5-8.5"],
+["සෑම අනුමාත්‍රකාවකටම SUMMARY NOTE","සෑම අනුමාත්‍රකාවක් සඳහාම ලබාදෙන SUMMARY NOTE හරහා වැදගත් විෂය කරුණු සංක්ෂිප්තව හා ක්‍රමානුකූලව සකස් කරගැනීමටත්, ඒවා පහසුවෙන් නැවත ආවර්ජනය කිරීමටත් සිසුන්ට අවස්ථාව ලබාදීම.","M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"],
+["සිද්ධාන්ත සමඟ MCQ, Structured Essay සහ Essay ප්‍රශ්න පුහුණුව","සෑම සිද්ධාන්ත කොටසකටම අදාළව විවිධ මට්ටමේ MCQ, Structured Essay සහ Essay ප්‍රශ්න සාකච්ඡා කරමින්, උසස් දැනුම නිවැරදිව යොදාගැනීමටත්, විභාගයේදී උපරිම ලකුණු ලබාගැනීමට අවශ්‍ය ගැටලු විසඳීමේ සහ පිළිතුරු ලිවීමේ ක්‍රමවේද පුරුදු කරවීම.","M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"],
+["දක්ෂයන්ට මෙන්ම දුර්වල සිසුන්ටත් එක හා සමාන අවධානයක්","ඉහළම ලකුණු ලබාගන්නා සිසුන්ට පමණක් සීමා නොවී, විෂය සඳහා දුර්වල සිසුන් කෙරෙහිද එක හා සමාන අවධානයක් යොමු කරමින් සෑම දරුවෙකුගේම දක්ෂතා වර්ධනය කිරීමට කැපවීම.","M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"],
+["සිසුන්ගේ ප්‍රගතිය නිරන්තරයෙන් ඇගයීම","ප්‍රශ්න පත්‍රවල ලකුණු සහ සිසුන්ගේ කාර්යසාධනය ඇගයීමට ලක් කරමින්, දුර්වලතා හඳුනාගෙන ඒවා මඟහරවා ගැනීමට අවශ්‍ය මඟපෙන්වීම ලබාදීම.","M3 20h18M6 16l4-5 3 3 5-7"],
+["දක්ෂතා ඇගයීමට විශේෂ ත්‍යාග ප්‍රදානය","පන්තියේ පවත්වන සෑම ප්‍රශ්න පත්‍රයකදීම ඉහළම ලකුණු ලබාගන්නා සිසුන්ගේ දක්ෂතා ඇගයීමටත්, ඔවුන් තවදුරටත් දිරිමත් කිරීමටත් විශේෂ ත්‍යාග ප්‍රදානය කිරීම.","M3 8h18v4H3zM5 12h14v9H5zM12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"],
+["Recording සහ Study Pack පහසුකම්","යම් හේතුවක් නිසා පන්තියට සහභාගී වීමට නොහැකි වූ අවස්ථාවකදී physicswithera.lk වෙබ් අඩවිය හරහා අදාළ පන්තියේ Recording නැරඹීමටත්, අවශ්‍ය නම් STUDY PACK හරහා ඉදිරියේදී ඉගැන්වීමට නියමිත පාඩම් කොටස් කල්තියා අධ්‍යයනය කිරීමටත් අවස්ථාව ලබාදීම.","M3 6h13v12H3zM16 10l5-3v10l-5-3"],
+["විෂය දැනුමට අමතරව ජීවිතයටත් මඟපෙන්වීම","නිවැරදි අධ්‍යයන පුරුදු, කාල කළමනාකරණය, ඉලක්ක තබා යෑම සහ අභියෝග හමුවේ නොසැලී කටයුතු කිරීම පිළිබඳ මඟපෙන්වමින්, විභාගය ජයගැනීමට මෙන්ම ජීවිතය ජයගැනීමටත් සිසුන් දිරිමත් කිරීම.","M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"]];
+const pad=n=>n<10?'0'+n:''+n;
+document.getElementById('fgrid').innerHTML=F.map((f,i)=>'<div class="f rv"><div class="n">'+pad(i+1)+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+f[2]+'"/></svg></div><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>').join('');
+
+const R=[[1,"කෑගල්ල","නර්මදා වත්තේගෙදර","5699975"],[2,"ගාල්ල","පමුදු ලෝචන","5064759"],[2,"රත්නපුර","ආදිත්‍ය ගුණසේකර","5487544"],[2,"මාතලේ","නවීන් අධිකාරි","6457860"],[4,"මහනුවර","අමන්දාලෝක වර්ධනකුඹුර","6551882"],[4,"අනුරාධපුර","සමිත විජේසේකර","6188656"],[5,"මහනුවර","මිනඳි හසන්කා","6502652"],[5,"පොළොන්නරුව","පහන් සත්සිළු","6391001"],[6,"කෑගල්ල","තරුෂි භාග්‍යා","5683491"],[6,"මාතලේ","දුමිඳු ආසිරි","6476775"],[7,"මහනුවර","මලිෂ ලහිරුක","6598196"],[7,"අනුරාධපුර","ජිතේන්ද්‍ර ජයතිලක","6183352"],[7,"කෑගල්ල","විකාශ් හේවගේ","5684684"],[7,"කෑගල්ල","සඳමිණී ලවන්‍යා","5682231"],[7,"මාතලේ","සයුරු ප්‍රනාන්දු","6416683"],[8,"අනුරාධපුර","සයුරි විමලසිරි","6207251"],[8,"කෑගල්ල","තෂ්මිලා මෙලනි","5682371"],[8,"පොළොන්නරුව","ප්‍රබෝදනි සිරිමාන්න","6363270"],[9,"මහනුවර","චමෝද් ලක්ෂාන්","6660860"],[9,"කෑගල්ල","ඉසුරංගි ඉදිරිසිංහ","5682290"],[9,"අනුරාධපුර","දිනිති මැණික්පුර","6190960"],[10,"අනුරාධපුර","සෙනුක දුල්රාන්","6163344"]];
+const sfx=n=>n===1?'st':n===2?'nd':n===3?'rd':'th';
+const grid=document.getElementById('rgrid'),fl=document.getElementById('filters');
+function draw(d){grid.innerHTML=R.filter(r=>!d||r[1]===d).map(r=>'<div class="rc tilt'+(r[0]===1?' gold':'')+'"><div class="rk">'+pad(r[0])+'<small>'+sfx(r[0])+'</small></div><div class="nm">'+r[2]+'</div><div class="ds">'+r[1]+' දිස්ත්‍රික්කය</div><div class="ix">In - '+r[3]+'</div></div>').join('');bindTilt(grid)}
+const ds=['සියල්ල'];R.forEach(r=>{if(!ds.includes(r[1]))ds.push(r[1])});
+ds.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{[...fl.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');draw(i===0?null:d)};fl.appendChild(b)});
+
+/* 3D tilt */
+function bindTilt(root){if(still||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;root.querySelectorAll('.tilt').forEach(el=>{if(el.dataset.t)return;el.dataset.t=1;el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+x*14+'deg) rotateX('+(-y*14)+'deg) translateZ(0)'});el.addEventListener('mouseleave',()=>{el.style.transform=''})})}
+draw(null);bindTilt(document);
+
+const SOC='<a href="https://www.facebook.com/ErandaAththanayake.physics" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a><a href="https://www.youtube.com/channel/UCR7u4VupsIj4_gg1X1eD04g" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@eranda_aththanayake" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5"/></svg></a><a href="https://t.me/EAphysicsAdmin" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a><a href="https://wa.me/94771987808" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></a>';
+document.getElementById('soc1').innerHTML=SOC;document.getElementById('soc2').innerHTML=SOC;
+document.getElementById('wave').innerHTML=Array.from({length:22},(_,i)=>'<i style="height:'+(20+Math.abs(Math.sin(i*1.7))*80)+'%;animation-delay:'+(-i*.09)+'s"></i>').join('');
+
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('solid',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+
+/* menu */
+const menu=document.getElementById('menu'),mO=document.getElementById('mOpen');
+const setM=o=>{menu.classList.toggle('on',o);mO.setAttribute('aria-expanded',o);if(o)document.getElementById('mClose').focus()};
+mO.onclick=()=>setM(true);document.getElementById('mClose').onclick=()=>setM(false);
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>setM(false));
+
+/* countdown */
+const t=new Date('2026-12-21T13:30:00+05:30').getTime();
+function tick(){const s=(t-Date.now())/1000;if(s<=0){document.getElementById('cdL').textContent='පන්ති ආරම්භ වී ඇත – අදම එක්වන්න';document.getElementById('cd').style.display='none';return}
+document.getElementById('cdD').textContent=Math.floor(s/86400);document.getElementById('cdH').textContent=Math.floor(s%86400/3600);document.getElementById('cdM').textContent=Math.floor(s%3600/60);document.getElementById('cdS').textContent=String(Math.floor(s%60)).padStart(2,'0')}
+tick();setInterval(tick,1000);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const obs=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));obs();
+
+/* rail */
+const rail=document.getElementById('rail');
+const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+18),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* story reader */
+const sm=document.getElementById('sm'),cardsS=[...document.querySelectorAll('.st')];let si=0,lastF=null;
+function openS(i){si=(i+cardsS.length)%cardsS.length;const c=cardsS[si]; document.getElementById('smN').textContent=c.querySelector('b').textContent;document.getElementById('smM').textContent=c.querySelector('small').textContent;
+ document.getElementById('smT').innerHTML=c.querySelector('template').innerHTML;sm.querySelector('.smt').scrollTop=0;sm.querySelector('.smb').scrollTop=0;
+ if(!sm.classList.contains('on')){lastF=document.activeElement;sm.classList.add('on');document.body.style.overflow='hidden'}document.getElementById('smX').focus()}
+const closeS=()=>{if(!sm.classList.contains('on'))return;sm.classList.remove('on');document.body.style.overflow='';if(lastF)lastF.focus()};
+cardsS.forEach((c,i)=>{c.querySelector('.more2').onclick=()=>openS(i)});
+document.getElementById('smX').onclick=closeS;sm.onclick=e=>{if(e.target===sm)closeS()};
+document.getElementById('smPrev').onclick=()=>openS(si-1);document.getElementById('smNext').onclick=()=>openS(si+1);
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbI');
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{lbI.src=b.dataset.img;lb.classList.add('on')});
+const close=()=>lb.classList.remove('on');
+document.getElementById('lbX').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
+document.addEventListener('keydown',e=>{if(sm.classList.contains('on')&&!lb.classList.contains('on')){if(e.key==='ArrowRight')openS(si+1);if(e.key==='ArrowLeft')openS(si-1)}if(e.key==='Escape'){if(lb.classList.contains('on'))close();else{closeS();setM(false)}}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setM(!menu.classList.contains('on'))}});
+
+/* letter */
+const L=document.getElementById('letter'),rm=document.getElementById('rm');
+rm.onclick=()=>{const o=L.classList.toggle('open');rm.setAttribute('aria-expanded',o);rm.textContent=o?'කෙටි කරන්න':'සම්පූර්ණයෙන් කියවන්න'};
+
+/* form */
+const fm=document.getElementById('fm'),err=document.getElementById('err'),go=document.getElementById('waGo');
+fm.addEventListener('input',()=>err.style.display='none');
+fm.onsubmit=e=>{e.preventDefault();const n=fm.name.value.trim(),s=fm.school.value.trim(),p=fm.phone.value.trim(),c=(fm.querySelector('input[name=cls]:checked')||{}).value;
+if(!n||!s||!p||!c){err.style.display='block';return}
+const m='2029 A/L Physics – New Intake ලියාපදිංචිය\nනම: '+n+'\nපාසල: '+s+'\nදුරකථන: '+p+'\nපන්තිය: '+c;
+go.href='https://wa.me/94771987808?text='+encodeURIComponent(m);go.style.display='flex';try{go.click()}catch(x){}};
+
+/* loader */
+const ld=document.getElementById('ld'),ldn=document.getElementById('ldn'),ring=document.getElementById('ring'),wcr=document.getElementById('wcr'),ldfs=document.getElementById('ldfs'),t0=Date.now();let pct=0,fi=0;
+const setP=p=>{ldn.textContent=Math.round(p);ring.style.strokeDashoffset=942.5*(1-p/100);wcr.setAttribute('width',360*p/100)};
+const grow=setInterval(()=>{pct=Math.min(pct+3+Math.random()*5,94);setP(pct)},90);
+const flT=setInterval(()=>{fi=Math.min(fi+1,4);ldfs.style.transform='translateY(-'+fi*1.3+'em)'},520);
+function done(){const wait=Math.max(0,(still?300:2600)-(Date.now()-t0));setTimeout(()=>{clearInterval(grow);clearInterval(flT);setP(100);ldfs.style.transform='translateY(-6.5em)';setTimeout(()=>ld.classList.add('gone'),700)},wait)}
+if(document.readyState==='complete')done();else addEventListener('load',done);
+setTimeout(()=>ld.classList.add('gone'),6500);
+
+/* background physics animation */
+{const c=document.getElementById('bgfx'),x=c.getContext('2d');let W,H,P=[],D=devicePixelRatio>1?1.5:1,ty=0;
+ const EQ=['F = ma','E = mc²','v = fλ','V = IR','p = mv','λ = h/p','F = kq₁q₂/r²','PV = nRT','ε = −dΦ/dt','s = ut + ½at²','ω = 2πf','Q = mcΔθ'];
+ const Q=[];
+ function sz(){W=c.width=innerWidth*D;H=c.height=innerHeight*D;const n=Math.round(innerWidth*innerHeight/26000);
+  P=Array.from({length:Math.max(18,Math.min(n,60))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*D,vy:(Math.random()-.5)*.25*D,r:(Math.random()*1.6+.6)*D,c:Math.random()<.2}));
+  Q.length=0;for(let i=0;i<7;i++)Q.push({t:EQ[(i*5)%EQ.length],x:Math.random()*W,y:Math.random()*H,v:(.12+Math.random()*.15)*D,a:Math.random()*6.28,s:(14+Math.random()*10)*D})}
+ sz();addEventListener('resize',sz);
+ function fr(t){x.clearRect(0,0,W,H);const sy=scrollY*.15*D;
+  /* waves */
+  for(let k=0;k<3;k++){x.beginPath();const amp=(18+k*10)*D,base=H*(.7+k*.09)-sy%H*0,ph=t/(2200+k*700)+k*1.7,len=(260+k*90)*D;
+   for(let i=0;i<=W;i+=8*D){const yy=base+Math.sin(i/len*6.283+ph)*amp*Math.sin(t/4000+k);i?x.lineTo(i,yy):x.moveTo(i,yy)}
+   x.strokeStyle=k===1?'rgba(255,90,78,.10)':'rgba(185,167,255,.09)';x.lineWidth=1.4*D;x.stroke()}
+  /* particles + bonds */
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  const lim=(130*D)**2;x.lineWidth=.8*D;
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=(a.x-b.x)**2+(a.y-b.y)**2;if(d<lim){x.strokeStyle='rgba(185,167,255,'+(.12*(1-d/lim))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  for(const p of P){x.fillStyle=p.c?'rgba(255,90,78,.55)':'rgba(217,209,227,.4)';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+  /* floating formulas */
+  x.textAlign='center';
+  for(const q of Q){q.y-=q.v;q.a+=.004;if(q.y<-40*D){q.y=H+40*D;q.x=Math.random()*W;q.t=EQ[Math.floor(Math.random()*EQ.length)]}
+   x.font='800 '+q.s+'px Archivo, sans-serif';x.fillStyle='rgba(246,241,234,'+(.05+.04*Math.sin(q.a))+')';x.fillText(q.t,q.x+Math.sin(q.a)*20*D,q.y)}
+ }
+ if(still){fr(0)}else{const lp=t=>{if(!document.hidden)fr(t);requestAnimationFrame(lp)};requestAnimationFrame(lp)}}
+
+}
+</script>
+</body>
+</html>
