@@ -26,19 +26,19 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
-      # Fill in the site address (canonical URL, share image, sitemap).
+      # Fill in the site address, security (CSP) hashes and optional Google verification.
       # Uses the custom domain in repo variable SITE_DOMAIN if set,
       # otherwise the GitHub Pages address (e.g. yourname.github.io/physics-with-era).
-      - name: Set site address
+      - name: Prepare site
         env:
           CUSTOM: ${{ vars.SITE_DOMAIN }}
+          GSV: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           BASE: ${{ steps.pages.outputs.base_url }}
         run: |
           DOMAIN="${CUSTOM:-${BASE#https://}}"
-          DOMAIN="${DOMAIN%/}"
-          echo "Using address: $DOMAIN"
-          grep -rl "__DOMAIN__" site | xargs sed -i "s#__DOMAIN__#${DOMAIN}#g"
+          python3 tools/prepare.py --domain "$DOMAIN" --gsv "$GSV"
           if [ -n "$CUSTOM" ]; then echo "$CUSTOM" > site/CNAME; fi
+          if grep -rq "__DOMAIN__\|__CSP_SCRIPT_HASHES__" site; then echo "Placeholder left behind"; exit 1; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,14 @@
+{
+  "name": "Physics with Era",
+  "short_name": "Physics with Era",
+  "description": "2029 A/L Physics class by Eranda Aththanayake",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#120e1a",
+  "theme_color": "#120e1a",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
